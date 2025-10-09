@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewPostEmail;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class PostController extends Controller
@@ -23,6 +25,9 @@ class PostController extends Controller
         $incomingFields['user_id'] = auth()->id();
 
         $newPost = Post::create($incomingFields);
+
+        Mail::to('mariano.dsw@gmail.com')->send(new NewPostEmail());
+
         return redirect("/post/{$newPost->id}")->with('success', 'Post criado com sucesso!');
     }
  

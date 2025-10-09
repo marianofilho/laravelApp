@@ -31,3 +31,13 @@ window.Echo = new Echo({
     enabledTransports: ['ws', 'wss'],
     cluster: import.meta.env.VITE_PUSHER_APP_CLUSTER
 });
+
+window.Echo.connector.pusher.connection.bind('connected', () => {
+    console.log('✅ Conectado ao Pusher. Socket ID:', window.Echo.connector.pusher.connection.socket_id);
+
+    // Exemplo de assinatura de canal privado:
+    window.Echo.private('ourmainapp')
+        .listen('evento', (e) => {
+            console.log('📡 Evento recebido:', e);
+        });
+});

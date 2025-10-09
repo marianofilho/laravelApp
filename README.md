@@ -221,3 +221,6 @@ npm run dev  para rodar o vite
 npm install dompurify
 
 composer require pusher/pusher-php-server
+
+
+composer require livewire/livewire
