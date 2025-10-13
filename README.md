@@ -224,3 +224,7 @@ composer require pusher/pusher-php-server
 
 
 composer require livewire/livewire
+
+ php artisan queue:work
+
+  php artisan schedule:work

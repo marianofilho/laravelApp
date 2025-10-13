@@ -2,9 +2,8 @@
 
 namespace App\Livewire;
 
-use App\Mail\NewPostEmail;
+use App\Jobs\SendNewPostEmail;
 use App\Models\Post;
-use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 
 class Createpost extends Component
@@ -29,7 +28,7 @@ class Createpost extends Component
 
         $newPost = Post::create($incomingFields);
 
-        Mail::to('mariano.dsw@gmail.com')->send(new NewPostEmail(['name' => auth()->user()->username, 'title' => $newPost->title]));
+        dispatch(new SendNewPostEmail(['sendTo' => auth()->user()->email, 'name' => auth()->user()->username, 'title' => $newPost->title]));
 
         session()->flash('success', 'Post criado com sucesso!');
         
